@@ -1,0 +1,312 @@
+/* analytics.css */
+.analytics-container {
+  padding: 24px;
+}
+
+.analytics-section {
+  background: var(--darker);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.analytics-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meme-overview {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.meme-preview {
+  flex: 0 0 300px;
+}
+
+.meme-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--dark);
+}
+
+.meme-preview h3 {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  flex: 1;
+}
+
+.stat-card {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 12px;
+  background: rgba(108, 99, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 8px 0;
+  color: var(--light);
+}
+
+.stat-label {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.performance-rating {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+.rating-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 206, 201, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.rating-content {
+  flex: 1;
+}
+
+.rating {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.rating.viral {
+  color: var(--success);
+}
+
+.rating.great {
+  color: #2ecc71;
+}
+
+.rating.good {
+  color: var(--warning);
+}
+
+.rating.average {
+  color: var(--info);
+}
+
+.rating.low {
+  color: var(--danger);
+}
+
+.performance-description {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.chart-container {
+  margin: 24px 0;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chart-header h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-color.likes {
+  background: #4caf50;
+}
+
+.legend-color.comments {
+  background: #2196f3;
+}
+
+.legend-color.views {
+  background: #ff9800;
+}
+
+.time-filter {
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px;
+  border-radius: 50px;
+}
+
+.time-btn {
+  padding: 6px 12px;
+  border-radius: 50px;
+  border: none;
+  background: transparent;
+  color: var(--light);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.time-btn.active {
+  background: var(--primary);
+  color: white;
+}
+
+.time-btn:not(.active):hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.activity-item i {
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+.activity-content {
+  flex: 1;
+}
+
+.activity-content small {
+  display: block;
+  color: var(--gray);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 20px;
+  color: var(--gray);
+}
+
+.loader {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .meme-overview {
+    flex-direction: column;
+  }
+
+  .meme-preview {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .performance-rating {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .time-filter {
+    margin-top: 12px;
+  }
+}
+
+/* Remove spin animation */
+@keyframes spin {
+  from {
+    transform: none;
+  }
+  to {
+    transform: none;
+  }
+}

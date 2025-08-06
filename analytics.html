@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meme Analytics | MemeHub</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/analytics.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="logo">
+          <i class="fas fa-fire"></i>
+          <span>MemeHQ</span>
+        </div>
+        <nav class="nav-menu">
+          <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="create.html" class="nav-item auth-required">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create Meme</span>
+          </a>
+          <a href="analytics.html" class="nav-item active auth-required">
+            <i class="fas fa-chart-line"></i>
+            <span>Analytics</span>
+          </a>
+          <a href="leaderboard.html" class="nav-item">
+            <i class="fas fa-trophy"></i>
+            <span>Leaderboard</span>
+          </a>
+          <a href="badges.html" class="nav-item auth-required">
+            <i class="fas fa-medal"></i>
+            <span>My Badges</span>
+          </a>
+        </nav>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+          <i class="fas fa-sun"></i>
+        </button>
+
+        <!-- User Profile -->
+        <div class="user-profile">
+          <img
+            src="https://ui-avatars.com/api/?name=U"
+            alt="User"
+            id="userAvatar"
+            class="user-avatar"
+          />
+          <div class="user-info">
+            <span id="userName">Guest</span>
+            <button id="logoutBtn" class="logout-btn">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <header class="top-bar">
+          <h1>Meme Analytics</h1>
+          <div class="time-filter">
+            <button class="btn btn-secondary active" data-period="24h">
+              24h
+            </button>
+            <button class="btn btn-secondary" data-period="7d">7d</button>
+            <button class="btn btn-secondary" data-period="30d">30d</button>
+            <button class="btn btn-secondary" data-period="all">
+              All Time
+            </button>
+          </div>
+        </header>
+
+        <div class="analytics-container">
+          <!-- Meme Overview Section -->
+          <div class="analytics-section">
+            <h2><i class="fas fa-chart-pie"></i> Meme Overview</h2>
+            <div class="meme-overview">
+              <div class="meme-preview">
+                <img
+                  id="memeImage"
+                  src=""
+                  alt="Meme Preview"
+                  class="meme-image"
+                />
+                <h3 id="memeTitle">Loading...</h3>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-eye"></i>
+                  </div>
+                  <div class="stat-value" id="totalViews">0</div>
+                  <div class="stat-label">Total Views</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-thumbs-up"></i>
+                  </div>
+                  <div class="stat-value" id="totalLikes">0</div>
+                  <div class="stat-label">Total Likes</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-comment"></i>
+                  </div>
+                  <div class="stat-value" id="totalComments">0</div>
+                  <div class="stat-label">Total Comments</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                  </div>
+                  <div class="stat-value" id="engagementRate">0</div>
+                  <div class="stat-label">Engagement Rate</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance Rating -->
+          <div class="analytics-section">
+            <h2><i class="fas fa-star"></i> Performance Rating</h2>
+            <div class="performance-rating">
+              <div class="rating-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <div class="rating-content">
+                <div id="performanceRating" class="rating">-</div>
+                <div
+                  id="performanceDescription"
+                  class="performance-description"
+                >
+                  Loading performance analysis...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Engagement Charts -->
+          <div class="analytics-section">
+            <h2><i class="fas fa-chart-bar"></i> Engagement Analytics</h2>
+            <div class="chart-container">
+              <div class="chart-header">
+                <h3>Engagement Breakdown</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"
+                    ><span class="legend-color likes"></span> Likes</span
+                  >
+                  <span class="legend-item"
+                    ><span class="legend-color comments"></span> Comments</span
+                  >
+                  <span class="legend-item"
+                    ><span class="legend-color views"></span> Views</span
+                  >
+                </div>
+              </div>
+              <canvas id="engagementChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+              <div class="chart-header">
+                <h3>Performance Over Time</h3>
+                <div class="time-filter">
+                  <button class="time-btn active" data-period="24h">24h</button>
+                  <button class="time-btn" data-period="7d">7d</button>
+                  <button class="time-btn" data-period="30d">30d</button>
+                  <button class="time-btn" data-period="all">All Time</button>
+                </div>
+              </div>
+              <canvas id="historicalChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="analytics-section">
+            <h2><i class="fas fa-history"></i> Recent Activity</h2>
+            <div class="activity-list" id="recentActivity"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script type="module">
+      import { initCurrentPage } from "./scripts/init.js";
+      import { initTheme, toggleTheme } from "./scripts/theme.js";
+
+      // Initialize theme
+      initTheme();
+
+      // Set up theme toggle
+      const themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+          themeToggle.addEventListener("click", toggleTheme);
+      }
+
+      // Initialize page
+      document.addEventListener("DOMContentLoaded", initCurrentPage);
+    </script>
+  </body>
+</html>
